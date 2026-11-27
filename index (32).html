@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebab da Ali — Il miglior Kebab a Lucrezia, Colli al Metauro (PU)</title>
+<meta name="description" content="Kebab da Ali a Lucrezia, Colli al Metauro (PU): kebab abbondante, pane piastrato caldo, salse artigianali. Ordina su WhatsApp in 20 secondi e accumula timbri con la tessera fedeltà digitale Spotly.">
+<meta name="keywords" content="kebab Colli al Metauro, kebab Lucrezia, dove mangiare a Lucrezia, kebab Pesaro Urbino, piadina kebab, falafel Colli al Metauro">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://www.example.com/"><!-- ✏️ Sostituisci con l'URL definitivo del sito -->
+
+<!-- Open Graph (anteprima su WhatsApp / Facebook) -->
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Kebab da Ali — Il vero kebab di Lucrezia">
+<meta property="og:description" content="Abbondante, caldo, fatto al momento. Ordina su WhatsApp a Colli al Metauro.">
+<meta property="og:image" content="img/piatto-kebab.jpg">
+<meta property="og:locale" content="it_IT">
+
+<!-- Font: solo 2 famiglie / pesi essenziali, display=swap -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@400;600&display=swap">
+
+<!-- Preload immagine Hero (LCP veloce) -->
+<link rel="preload" as="image" href="img/piatto-kebab.jpg">
+
+<!-- SEO locale: dati strutturati Restaurant -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Kebab da Ali",
+  "image": "img/piatto-kebab.jpg",
+  "servesCuisine": ["Kebab", "Turca", "Street Food"],
+  "priceRange": "€",
+  "telephone": "+390000000000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Via ESEMPIO, 00",
+    "addressLocality": "Lucrezia, Colli al Metauro",
+    "addressRegion": "PU",
+    "postalCode": "00000",
+    "addressCountry": "IT"
+  },
+  "areaServed": ["Lucrezia", "Colli al Metauro", "Calcinelli", "Saltara", "Cartoceto", "Fano"],
+  "hasMenu": "#menu",
+  "openingHours": ["Tu-Su 11:30-14:30", "Tu-Su 18:00-23:00"]
+}
+</script>
+<!-- ✏️ Nello script JSON-LD qui sopra aggiorna: indirizzo, CAP, telefono e orari reali -->
+
+<style>
+/* =========================================================
+   VARIABILI — Palette Kebab da Ali
+   ========================================================= */
+:root{
+  --bg:#111111;
+  --card:#1A1A1A;
+  --card-2:#222222;
+  --line:#2C2C2C;
+  --red:#C81E1E;
+  --red-dark:#A11717;
+  --gold:#F59E0B;
+  --white:#FFFFFF;
+  --text:#D4D4D8;
+  --wa:#25D366;
+  --radius:16px;
+  --max:1120px;
+  --img-filter:contrast(1.08) saturate(1.15) brightness(1.03);
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-weight:400;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-family:'Oswald',Impact,'Arial Narrow',sans-serif;font-weight:700;color:var(--white);line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+strong{color:var(--white);font-weight:600}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 16px}
+section{padding:72px 0;scroll-margin-top:64px}
+.eyebrow{display:inline-block;color:var(--gold);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:clamp(1.9rem,6vw,2.8rem);margin-bottom:14px}
+.section-lead{max-width:640px;color:var(--text);margin-bottom:36px}
+.accent{color:var(--gold)}
+.red{color:var(--red)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* =========================================================
+   BOTTONI
+   ========================================================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:0 24px;border-radius:999px;
+  font-weight:600;font-size:1rem;white-space:nowrap;
+  transition:transform .15s ease,background-color .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--wa);color:#08310F}
+.btn-wa:hover{background:#2EE36F}
+.btn-gold{background:var(--gold);color:#1A1208}
+.btn-gold:hover{background:#FBB43A}
+.btn-ghost{border:2px solid var(--line);color:var(--white)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* =========================================================
+   HEADER STICKY (sfondo pieno, nessun blur = leggero)
+   ========================================================= */
+.header{position:sticky;top:0;z-index:50;background:#0D0D0D;border-bottom:1px solid var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-family:'Oswald',Impact,sans-serif;font-weight:700;font-size:1.25rem;color:var(--white);text-transform:uppercase;line-height:1}
+.logo span{color:var(--red)}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:600;color:var(--gold);letter-spacing:.16em;margin-top:3px}
+.nav{display:none;gap:26px;font-weight:600;font-size:.95rem}
+.nav a:hover{color:var(--gold)}
+.header .btn{min-height:42px;padding:0 16px;font-size:.92rem}
+@media(min-width:820px){.nav{display:flex}}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{padding:40px 0 64px;background:radial-gradient(ellipse at 80% 0%,rgba(200,30,30,.22),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);
+  color:var(--gold);font-weight:600;font-size:.74rem;letter-spacing:.06em;
+  padding:8px 14px;border-radius:999px;margin-bottom:20px;
+}
+.hero h1{font-size:clamp(2.3rem,9vw,4.2rem);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.sub{font-size:1.08rem;max-width:560px;margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:.88rem}
+.trust span::before{content:"✓ ";color:var(--gold);font-weight:600}
+
+/* Cornice premium per le foto */
+.frame{
+  position:relative;border-radius:var(--radius);padding:6px;
+  background:linear-gradient(135deg,var(--gold),var(--red) 55%,#3A0A0A);
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) - 5px);filter:var(--img-filter);background:var(--card)}
+.frame .stamp{
+  position:absolute;left:-6px;bottom:22px;
+  background:var(--red);color:var(--white);
+  font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;
+  padding:10px 16px;border-radius:0 12px 12px 0;font-size:.95rem;line-height:1.2;
+  box-shadow:0 8px 20px rgba(0,0,0,.45);
+}
+.frame .stamp b{display:block;color:var(--gold);font-size:1.1rem;letter-spacing:.08em}
+.hero-img{aspect-ratio:4/3}
+
+@media(min-width:900px){
+  .hero{padding:72px 0 96px}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;gap:56px}
+}
+
+/* =========================================================
+   QUALITÀ / VALORI
+   ========================================================= */
+.quality{background:var(--card)}
+.quality .wrap{display:grid;gap:40px;align-items:center}
+.quality-img{aspect-ratio:1/1;max-width:520px}
+.values{display:grid;gap:16px}
+.value{display:flex;gap:16px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:18px}
+.value .n{font-family:'Oswald',Impact,sans-serif;font-size:2rem;color:var(--gold);line-height:1;min-width:36px}
+.value h3{font-size:1.2rem;margin-bottom:4px}
+@media(min-width:900px){.quality .wrap{grid-template-columns:.9fr 1.1fr;gap:64px}}
+
+/* =========================================================
+   MENÙ
+   ========================================================= */
+.menu-grid{display:grid;gap:14px}
+@media(min-width:700px){.menu-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.menu-grid{grid-template-columns:1fr 1fr 1fr}}
+.item{
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+}
+.item.hot{border-color:var(--red)}
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.item h3{font-size:1.25rem}
+.tag{display:inline-block;background:var(--red);color:var(--white);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.price{font-family:'Oswald',Impact,sans-serif;font-size:1.35rem;color:var(--gold);white-space:nowrap}
+.item p{font-size:.93rem}
+.item-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.add{
+  min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;
+  background:var(--gold);color:#1A1208;transition:background-color .15s ease,transform .15s ease;
+}
+.add:active{transform:scale(.95)}
+.add.added{background:var(--wa);color:#08310F}
+.qty-pill{font-size:.85rem;color:var(--gold);font-weight:600;min-height:1em}
+.menu-note{margin-top:22px;font-size:.88rem;text-align:center}
+
+/* =========================================================
+   CARRELLO (barra fissa + pannello dal basso, niente blur)
+   ========================================================= */
+.cart-bar{
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:60;
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  max-width:560px;margin:0 auto;
+  background:var(--red);color:var(--white);border-radius:999px;
+  padding:8px 8px 8px 20px;box-shadow:0 10px 30px rgba(0,0,0,.6);
+}
+.cart-bar.show{display:flex}
+.cart-bar .info{font-weight:600;font-size:.95rem}
+.cart-bar .btn{min-height:44px;padding:0 18px;font-size:.92rem}
+
+.sheet-bg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.7);display:none}
+.sheet-bg.open{display:block}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  max-width:560px;margin:0 auto;max-height:88vh;overflow-y:auto;
+  background:var(--card);border-top:3px solid var(--gold);
+  border-radius:20px 20px 0 0;padding:20px 18px 24px;
+  transform:translateY(105%);transition:transform .22s ease;
+}
+.sheet.open{transform:translateY(0)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet-head h3{font-size:1.4rem}
+.close{width:42px;height:42px;border-radius:50%;background:var(--card-2);font-size:1.4rem;line-height:1}
+.cart-list{list-style:none;display:grid;gap:10px;margin-bottom:16px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.cart-row .nm{font-weight:600;color:var(--white);font-size:.95rem}
+.cart-row .pr{font-size:.85rem;color:var(--gold)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:36px;height:36px;border-radius:50%;background:var(--card-2);font-size:1.15rem;color:var(--white)}
+.stepper span{min-width:20px;text-align:center;font-weight:600;color:var(--white)}
+.field{display:block;margin-bottom:12px}
+.field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--white)}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);color:var(--white);border:1px solid var(--line);
+  border-radius:10px;padding:12px;font:inherit;font-size:16px; /* 16px evita lo zoom su iOS */
+}
+.field textarea{resize:vertical;min-height:64px}
+.total{display:flex;justify-content:space-between;align-items:center;margin:16px 0;font-family:'Oswald',Impact,sans-serif;font-size:1.4rem;color:var(--white);text-transform:uppercase}
+.total b{color:var(--gold)}
+.sheet .btn{width:100%}
+.empty{text-align:center;padding:18px 0}
+
+/* =========================================================
+   CLUB VIP SPOTLY
+   ========================================================= */
+.club{background:linear-gradient(180deg,#160808 0%,var(--bg) 100%);border-top:1px solid #3A1010;border-bottom:1px solid #3A1010}
+.club-grid{display:grid;gap:16px}
+@media(min-width:860px){.club-grid{grid-template-columns:repeat(3,1fr)}}
+.perk{
+  display:flex;flex-direction:column;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.perk:hover{transform:translateY(-3px);border-color:var(--gold)}
+.perk .ico{font-size:2.1rem;line-height:1}
+.perk h3{font-size:1.3rem}
+.perk p{font-size:.95rem;flex:1}
+.perk .go{color:var(--gold);font-weight:600;font-size:.95rem}
+.stamps{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:4px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #444;display:block}
+.stamps i.on{background:var(--red);border:2px solid var(--red)}
+.stamps i.free{border:2px solid var(--gold);background:rgba(245,158,11,.18)}
+.club-how{display:grid;gap:10px;margin-top:32px;background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--line)}
+.club-how ol{padding-left:20px;display:grid;gap:6px}
+.club-cta{text-align:center;margin-top:28px}
+
+/* =========================================================
+   AREA CLIENTI — iframe Spotly incorporato
+   ========================================================= */
+.area-clienti{background:var(--card)}
+.embed-box{
+  max-width:760px;margin:0 auto;
+  border:1px solid var(--gold);border-radius:18px;padding:6px;
+  background:var(--bg);
+  box-shadow:0 0 0 4px rgba(245,158,11,.08),0 14px 34px rgba(0,0,0,.5);
+}
+/* Altezza riservata = 0 scatti di layout (CLS) mentre l'iframe carica */
+.embed-box iframe{display:block;width:100%;min-height:760px;background:var(--card-2)}
+.embed-fallback{text-align:center;margin-top:14px;font-size:.92rem}
+.embed-fallback a{color:var(--gold);font-weight:600}
+.embed-fallback a:hover{text-decoration:underline}
+@media(max-width:480px){.embed-box{padding:4px;border-radius:16px}}
+
+/* =========================================================
+   IL LOCALE & DOVE SIAMO
+   ========================================================= */
+.place-grid{display:grid;gap:22px}
+@media(min-width:800px){.place-grid{grid-template-columns:1fr 1fr}}
+.place figure{display:flex;flex-direction:column;gap:12px}
+.place .frame{aspect-ratio:4/3}
+.place figcaption{font-size:.95rem}
+.place figcaption strong{display:block;font-family:'Oswald',Impact,sans-serif;font-size:1.15rem;text-transform:uppercase;color:var(--white);margin-bottom:2px}
+.features{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+@media(min-width:900px){.features{grid-template-columns:repeat(4,1fr);gap:16px}}
+.feature{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:18px 16px}
+.feature .f-ico{font-size:1.8rem;line-height:1;margin-bottom:10px}
+.feature h3{font-size:1.05rem;margin-bottom:6px}
+.feature p{font-size:.88rem;line-height:1.5}
+@media(max-width:380px){.features{grid-template-columns:1fr}}
+.no-delivery{margin-top:14px;font-size:.9rem;text-align:center}
+.info-grid{display:grid;gap:16px;margin-top:32px}
+@media(min-width:800px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.info-card h3{font-size:1.25rem;margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse;font-size:.95rem}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--white);font-weight:600}
+.hours tr.today td{color:var(--gold)}
+.open-now{display:inline-block;margin-top:12px;font-weight:600;font-size:.88rem}
+.addr{margin-bottom:16px}
+.info-card .btn{width:100%;margin-top:8px}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer{background:#0A0A0A;border-top:3px solid var(--red);padding:44px 0 110px;font-size:.92rem}
+.footer .wrap{display:grid;gap:26px}
+@media(min-width:800px){.footer .wrap{grid-template-columns:1.3fr 1fr 1fr}}
+.footer h4{font-family:'Oswald',Impact,sans-serif;color:var(--white);text-transform:uppercase;font-size:1rem;margin-bottom:10px}
+.footer ul{list-style:none;display:grid;gap:6px}
+.footer a:hover{color:var(--gold)}
+.legal{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#8A8A90}
+.legal a{color:var(--gold)}
+.made-by{font-size:.78rem;letter-spacing:.06em;color:#8A8A90!important;opacity:.85;transition:color .15s ease}
+.made-by:hover{color:var(--gold)!important;opacity:1}
+
+/* Accessibilità: rispetta chi disattiva le animazioni */
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     1. HEADER
+     ========================================================= -->
+<header class="header">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Kebab da Ali, torna all'inizio">KEBAB <span>DA ALI</span><small>— LUCREZIA</small></a>
+    <nav class="nav" aria-label="Navigazione principale">
+      <a href="#menu">Menù</a>
+      <a href="#club">Club Spotly</a>
+      <a href="#area-clienti">Recensioni</a>
+      <a href="#dove-siamo">Dove Siamo</a>
+    </nav>
+    <a href="#" class="btn btn-wa js-wa" data-wa-text="Ciao Ali! Vorrei fare un ordine 🥙" aria-label="Scrivi su WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- =========================================================
+     2. HERO
+     ========================================================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <div class="badge">★★★★★ 5.0 SU GOOGLE • IL PUNTO DI RIFERIMENTO A COLLI AL METAURO</div>
+      <h1 id="hero-title">Il vero kebab di Lucrezia. <em>Abbondante, caldo,</em> fatto al momento.</h1>
+      <p class="sub">Se cerchi il miglior kebab a Colli al Metauro, sei nel posto giusto. Carne selezionata, pane caldo appena piastrato, salse artigianali e porzioni che saziano davvero.</p>
+      <div class="cta-row">
+        <a href="#" class="btn btn-wa js-wa" data-wa-text="Ciao Ali! Vorrei ordinare un kebab 🥙">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+          Ordina su WhatsApp
+        </a>
+        <a href="#menu" class="btn btn-ghost">Scopri il Menù</a>
+      </div>
+      <div class="trust">
+        <span>Fatto al momento</span>
+        <span>Asporto rapido</span>
+        <span>Consumazione sul posto</span>
+        <span>Parcheggio gratuito</span>
+      </div>
+    </div>
+
+    <div class="frame hero-img">
+      <!-- Immagine Hero: NIENTE lazy (è l'elemento LCP), fetchpriority alta -->
+      <img src="img/piatto-kebab.jpg" width="800" height="600" alt="Piatto kebab abbondante di Kebab da Ali a Lucrezia con carne, patatine, salse e pane piastrato caldo" decoding="async" fetchpriority="high">
+      <div class="stamp"><b>★★★★★</b>5 Stelle a Colli al Metauro</div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     LA NOSTRA QUALITÀ — 3 valori
+     ========================================================= -->
+<section class="quality" id="qualita" aria-labelledby="quality-title">
+  <div class="wrap">
+    <div class="frame quality-img">
+      <img src="img/piatto-kebab.jpg" width="600" height="600" alt="Il piatto kebab completo di Kebab da Ali, porzione reale servita a Lucrezia" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <span class="eyebrow">La nostra qualità</span>
+      <h2 class="section-title" id="quality-title">Quello che vedi in foto <span class="accent">è quello che mangi</span></h2>
+      <p class="section-lead">Niente trucchi: il piatto nella foto è un nostro piatto vero, servito ogni giorno a Lucrezia.</p>
+      <div class="values">
+        <div class="value">
+          <div class="n">01</div>
+          <div><h3>Porzioni Generose</h3><p>Carne succosa tagliata al momento, patatine dorate e verdure fresche di giornata.</p></div>
+        </div>
+        <div class="value">
+          <div class="n">02</div>
+          <div><h3>Pane Piastrato Caldo</h3><p>Croccante fuori e morbido dentro, come nella foto del nostro piatto reale.</p></div>
+        </div>
+        <div class="value">
+          <div class="n">03</div>
+          <div><h3>Zero Attese</h3><p>Ordina su WhatsApp in 20 secondi o fermati comodamente da noi a Lucrezia.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     3. MENÙ RAPIDO + CARRELLO WHATSAPP
+     ✏️ Per modificare un prodotto cambia data-name e data-price
+        (prezzo con il punto, es. 6.50) e il testo visibile.
+     ========================================================= -->
+<section id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <span class="eyebrow">Menù rapido</span>
+    <h2 class="section-title" id="menu-title">Scegli, aggiungi, <span class="red">ordina su WhatsApp</span></h2>
+    <p class="section-lead">Tocca <strong>+ Aggiungi</strong> sui prodotti che vuoi: prepariamo noi il messaggio, tu devi solo premere invio.</p>
+
+    <div class="menu-grid">
+      <article class="item" data-id="panino" data-name="Panino Kebab" data-price="6.00">
+        <div>
+          <div class="item-top"><h3>Panino Kebab</h3><span class="price">€ 6,00</span></div>
+          <p>Pane piastrato caldo, carne tagliata al momento, insalata, pomodoro, cipolla e salse a scelta.</p>
+        </div>
+        <div class="item-actions"><span class="qty-pill" aria-live="polite"></span><button class="add" type="button">+ Aggiungi</button></div>
+      </article>
+
+      <article class="item" data-id="piadina" data-name="Piadina Kebab" data-price="6.50">
+        <div>
+          <div class="item-top"><h3>Piadina Kebab</h3><span class="price">€ 6,50</span></div>
+          <p>Piadina arrotolata e piastrata, ripiena di carne kebab, verdure fresche e salsa della casa.</p>
+        </div>
+        <div class="item-actions"><span class="qty-pill" aria-live="polite"></span><button class="add" type="button">+ Aggiungi</button></div>
+      </article>
+
+      <article class="item hot" data-id="piatto" data-name="Piatto Kebab Completo" data-price="10.00">
+        <div>
+          <span class="tag">Come in foto</span>
+          <div class="item-top"><h3>Piatto Kebab Completo</h3><span class="price">€ 10,00</span></div>
+          <p>Il nostro piatto più abbondante: carne, patatine, insalata, salse artigianali e pane caldo a parte.</p>
+        </div>
+        <div class="item-actions"><span class="qty-pill" aria-live="polite"></span><button class="add" type="button">+ Aggiungi</button></div>
+      </article>
+
+      <article class="item hot" data-id="menu" data-name="Menù Kebab + Patatine + Bibita" data-price="10.00">
+        <div>
+          <span class="tag">Più scelto</span>
+          <div class="item-top"><h3>Menù Kebab + Patatine + Bibita</h3><span class="price">€ 10,00</span></div>
+          <p>Panino kebab, porzione di patatine dorate e una bibita in lattina a scelta.</p>
+        </div>
+        <div class="item-actions"><span class="qty-pill" aria-live="polite"></span><button class="add" type="button">+ Aggiungi</button></div>
+      </article>
+
+      <article class="item" data-id="falafel" data-name="Panino Falafel" data-price="6.00">
+        <div>
+          <div class="item-top"><h3>Panino Falafel</h3><span class="price">€ 6,00</span></div>
+          <p>Polpette di ceci croccanti, verdure fresche e salsa allo yogurt. Opzione vegetariana.</p>
+        </div>
+        <div class="item-actions"><span class="qty-pill" aria-live="polite"></span><button class="add" type="button">+ Aggiungi</button></div>
+      </article>
+
+      <article class="item" data-id="patatine" data-name="Patatine Fritte" data-price="3.50">
+        <div>
+          <div class="item-top"><h3>Patatine Fritte</h3><span class="price">€ 3,50</span></div>
+          <p>Dorate e croccanti, fritte al momento. Perfette da sole o insieme al tuo kebab.</p>
+        </div>
+        <div class="item-actions"><span class="qty-pill" aria-live="polite"></span><button class="add" type="button">+ Aggiungi</button></div>
+      </article>
+    </div>
+    <p class="menu-note">Prezzi indicativi: il totale definitivo te lo conferma Ali su WhatsApp. Segnala sempre eventuali allergie.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     4. CLUB VIP & VANTAGGI SPOTLY
+     ✏️ Il link delle schede si imposta in alto nello <script>
+        (SPOTLY_URL). Qui c'è solo il fallback.
+     ========================================================= -->
+<section class="club" id="club" aria-labelledby="club-title">
+  <div class="wrap">
+    <span class="eyebrow">Powered by Spotly</span>
+    <h2 class="section-title" id="club-title">Club VIP &amp; <span class="accent">Vantaggi Spotly</span></h2>
+    <p class="section-lead">Kebab da Ali è collegato a <strong>Spotly</strong>, la piattaforma digitale che premia i clienti abituali. Niente app da installare, niente tessere di carta da perdere: tutto dal tuo telefono.</p>
+
+    <div class="club-grid">
+      <a class="perk js-spotly" href="https://spotly-pro.vercel.app" target="_blank" rel="noopener" data-utm="fedelta">
+        <div class="ico" aria-hidden="true">🎁</div>
+        <h3>Tessera Fedeltà Digitale (8+1 Gratis)</h3>
+        <p>Accumula timbri direttamente dal telefono senza tessere di carta. All'8° kebab il 9° lo offre Ali.</p>
+        <div class="stamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="free"></i></div>
+        <span class="go">Attiva la tua tessera →</span>
+      </a>
+
+      <a class="perk js-spotly" href="https://spotly-pro.vercel.app" target="_blank" rel="noopener" data-utm="recensione">
+        <div class="ico" aria-hidden="true">⭐</div>
+        <h3>Lascia la tua Recensione 5 Stelle</h3>
+        <p>Hai mangiato bene? Aiutaci a far conoscere il vero kebab di Colli al Metauro lasciando una valutazione in 10 secondi.</p>
+        <span class="go">Lascia una recensione →</span>
+      </a>
+
+      <a class="perk js-spotly" href="https://spotly-pro.vercel.app" target="_blank" rel="noopener" data-utm="offerte">
+        <div class="ico" aria-hidden="true">🔥</div>
+        <h3>Offerte Lampo &amp; Coupon Clienti Abituali</h3>
+        <p>Sblocca sconti riservati e menù speciali direttamente dall'app Spotly.</p>
+        <span class="go">Scopri le offerte →</span>
+      </a>
+    </div>
+
+    <div class="club-how">
+      <h3>Come funziona</h3>
+      <ol>
+        <li>Apri la pagina Spotly di Kebab da Ali da una delle schede qui sopra.</li>
+        <li>Registrati in pochi secondi con il tuo numero di telefono.</li>
+        <li>A ogni ordine fatti timbrare la tessera da Ali: al 9° kebab mangi gratis.</li>
+      </ol>
+    </div>
+
+    <div class="club-cta">
+      <a class="btn btn-gold js-spotly" href="https://spotly-pro.vercel.app" target="_blank" rel="noopener" data-utm="club_cta">Entra nel Club VIP gratis</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     AREA CLIENTI SPOTLY — iframe interattivo in tempo reale
+     (recensioni, tessera fedeltà, offerte gestite dalla dashboard)
+     loading="lazy": l'iframe si carica solo quando il cliente
+     scorre fin qui, quindi non pesa sull'apertura del sito.
+     ========================================================= -->
+<section class="area-clienti" id="area-clienti" aria-labelledby="area-title">
+  <div class="wrap">
+    <span class="eyebrow">Area clienti</span>
+    <h2 class="section-title" id="area-title">Lascia una Recensione <span class="accent">&amp; Club VIP</span></h2>
+    <p class="section-lead">Timbra la tua tessera fedeltà, lascia la tua recensione e sblocca le offerte del momento direttamente qui, senza uscire dal sito.</p>
+
+    <div class="embed-box">
+      <iframe src="https://spotly-pro.vercel.app/?negozio=neg-5973ee6d" width="100%" height="760" style="border:0;border-radius:14px;" loading="lazy" title="Area Clienti Spotly - Kebab da Ali"></iframe>
+    </div>
+    <p class="embed-fallback">
+      <a href="https://spotly-pro.vercel.app/?negozio=neg-5973ee6d" target="_blank" rel="noopener">Apri a schermo intero →</a>
+    </p>
+  </div>
+</section>
+
+<!-- =========================================================
+     5. IL LOCALE & DOVE SIAMO
+     ========================================================= -->
+<section class="place" id="dove-siamo" aria-labelledby="place-title">
+  <div class="wrap">
+    <span class="eyebrow">Vieni a trovarci</span>
+    <h2 class="section-title" id="place-title">Il locale &amp; <span class="red">dove siamo a Lucrezia</span></h2>
+    <p class="section-lead">Ti aspettiamo nel cuore di Lucrezia, a Colli al Metauro: una sala pulita e accogliente per mangiare con calma, oppure un ritiro veloce al volo.</p>
+
+    <div class="place-grid">
+      <figure>
+        <div class="frame">
+          <img src="img/interno-locale.jpg" width="800" height="600" alt="Interno di Kebab da Ali a Lucrezia con la sala pulita e il murale Kebab da Ali" loading="lazy" decoding="async">
+        </div>
+        <figcaption><strong>Il nostro locale</strong>Sala pulita e accogliente, con il murale di Kebab da Ali che ti dà il benvenuto. Siediti e goditi il tuo kebab caldo.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame">
+          <img src="img/esterno-locale.jpg" width="800" height="600" alt="Esterno di Kebab da Ali a Lucrezia, Colli al Metauro, con l'insegna rossa su strada" loading="lazy" decoding="async">
+        </div>
+        <figcaption><strong>Cerca l'insegna rossa</strong>Ci riconosci subito dalla facciata rossa su strada a Lucrezia. Facile da trovare per chi arriva da tutta Colli al Metauro.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Punti di forza reali (da scheda Google) -->
+    <ul class="features" aria-label="Servizi del locale">
+      <li class="feature">
+        <div class="f-ico" aria-hidden="true">🅿️</div>
+        <h3>Parcheggio Gratuito</h3>
+        <p>Parcheggio gratuito e posto auto su strada facile davanti al locale.</p>
+      </li>
+      <li class="feature">
+        <div class="f-ico" aria-hidden="true">🥙</div>
+        <h3>Asporto &amp; Tavoli</h3>
+        <p>Ritiro veloce al bancone oppure consumazione tranquilla in sala.</p>
+      </li>
+      <li class="feature">
+        <div class="f-ico" aria-hidden="true">⚡</div>
+        <h3>Pasto Veloce</h3>
+        <p>Ideale per una pausa pranzo rapida o per mangiare da soli senza attese.</p>
+      </li>
+      <li class="feature">
+        <div class="f-ico" aria-hidden="true">👨‍👩‍👧</div>
+        <h3>Ambiente Tranquillo &amp; Famiglie</h3>
+        <p>Locale casual, pulito e adatto anche ai bambini.</p>
+      </li>
+    </ul>
+    <p class="no-delivery">Solo <strong>asporto rapido</strong> e <strong>consumazione sul posto</strong> · non effettuiamo consegne a domicilio.</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Orari di apertura</h3>
+        <!-- ✏️ ORARI SEGNAPOSTO: modifica il testo nelle celle.
+             data-day: 1=Lunedì ... 7=Domenica (serve per evidenziare "oggi") -->
+        <table class="hours">
+          <tbody>
+            <tr data-day="1"><td>Lunedì</td><td>Chiuso</td></tr>
+            <tr data-day="2"><td>Martedì</td><td>11:30–14:30 · 18:00–23:00</td></tr>
+            <tr data-day="3"><td>Mercoledì</td><td>11:30–14:30 · 18:00–23:00</td></tr>
+            <tr data-day="4"><td>Giovedì</td><td>11:30–14:30 · 18:00–23:00</td></tr>
+            <tr data-day="5"><td>Venerdì</td><td>11:30–14:30 · 18:00–23:30</td></tr>
+            <tr data-day="6"><td>Sabato</td><td>11:30–14:30 · 18:00–23:30</td></tr>
+            <tr data-day="7"><td>Domenica</td><td>18:00–23:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-card">
+        <h3>Indirizzo</h3>
+        <!-- ✏️ Inserisci la via e il numero civico reali -->
+        <p class="addr"><strong>Kebab da Ali</strong><br>Via ESEMPIO, 00 — Lucrezia<br>Colli al Metauro (PU)</p>
+        <a class="btn btn-gold js-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Kebab+da+Ali+Lucrezia+Colli+al+Metauro" target="_blank" rel="noopener">📍 Apri in Google Maps</a>
+        <a href="#" class="btn btn-wa js-wa" data-wa-text="Ciao Ali! Siete aperti adesso?">Chiedi su WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     6. FOOTER
+     ========================================================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="logo">KEBAB <span>DA ALI</span><small>— LUCREZIA</small></div>
+      <p style="margin-top:12px">Il vero kebab di Lucrezia, Colli al Metauro (PU). Abbondante, caldo, fatto al momento.</p>
+    </div>
+    <div>
+      <h4>Contatti</h4>
+      <ul>
+        <li>Via ESEMPIO, 00 — Lucrezia (PU)</li><!-- ✏️ -->
+        <li><a href="#" class="js-wa" data-wa-text="Ciao Ali!">WhatsApp: ordina ora</a></li>
+        <li><a href="#" class="js-maps-link">Indicazioni stradali</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Link rapidi</h4>
+      <ul>
+        <li><a href="#menu">Menù</a></li>
+        <li><a href="#club">Club VIP Spotly</a></li>
+        <li><a href="#dove-siamo">Dove siamo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="legal">
+      <!-- ✏️ Inserisci P.IVA e ragione sociale (obbligatori per legge sui siti aziendali in Italia) -->
+      <span>© <span id="year">2026</span> Kebab da Ali · P.IVA 00000000000</span>
+      <a class="made-by" href="https://spotly-pro.vercel.app" target="_blank" rel="noopener">made by spotly team</a>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     CARRELLO: barra fissa + pannello
+     ========================================================= -->
+<div class="cart-bar" id="cartBar" role="region" aria-label="Riepilogo carrello">
+  <span class="info" id="cartInfo">🛒 0 prodotti · € 0,00</span>
+  <button class="btn btn-gold" type="button" id="openCart">Vedi ordine</button>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <h3 id="sheet-title">Il tuo ordine</h3>
+    <button class="close" type="button" id="closeCart" aria-label="Chiudi carrello">×</button>
+  </div>
+  <ul class="cart-list" id="cartList"></ul>
+
+  <div class="field">
+    <label for="cName">Il tuo nome</label>
+    <input id="cName" type="text" autocomplete="given-name" placeholder="Es. Marco">
+  </div>
+  <div class="field">
+    <label for="cMode">Come vuoi riceverlo?</label>
+    <select id="cMode">
+      <option>Asporto rapido (ritiro al bancone)</option>
+      <option>Consumazione sul posto</option>
+    </select>
+    <!-- Il locale NON effettua consegne a domicilio -->
+    <p style="font-size:.8rem;margin-top:6px">Non effettuiamo consegne a domicilio.</p>
+  </div>
+  <div class="field">
+    <label for="cTime">Orario desiderato (facoltativo)</label>
+    <input id="cTime" type="time">
+  </div>
+  <div class="field">
+    <label for="cNote">Note (salse, senza cipolla, allergie…)</label>
+    <textarea id="cNote" placeholder="Es. salsa piccante, senza cipolla"></textarea>
+  </div>
+
+  <div class="total"><span>Totale</span><b id="cartTotal">€ 0,00</b></div>
+  <button class="btn btn-wa" type="button" id="sendWa">Invia ordine su WhatsApp</button>
+</div>
+
+<script>
+/* =========================================================
+   ✏️ CONFIGURAZIONE — MODIFICA SOLO QUI
+   ========================================================= */
+const CONFIG = {
+  // ✏️ Numero WhatsApp di Ali: prefisso 39 + numero, SENZA "+", spazi o zeri iniziali
+  WHATSAPP_NUMBER: '390000000000',
+
+  // ✏️ Link esatto della scheda/pagina di Kebab da Ali su Spotly
+  //    (es. 'https://spotly-pro.vercel.app/kebab-da-ali')
+  SPOTLY_URL: 'https://spotly-pro.vercel.app/?negozio=neg-5973ee6d',
+
+  // Ricerca Google Maps (puoi sostituirla con il link diretto della scheda Google)
+  MAPS_URL: 'https://www.google.com/maps/search/?api=1&query=Kebab+da+Ali+Lucrezia+Colli+al+Metauro'
+};
+
+/* =========================================================
+   Utility
+   ========================================================= */
+(function () {
+  'use strict';
+  const $ = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+  const euro = n => '€ ' + n.toFixed(2).replace('.', ',');
+  const waLink = text => 'https://wa.me/' + CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+
+  /* Link WhatsApp semplici */
+  $$('.js-wa').forEach(a => {
+    a.href = waLink(a.dataset.waText || 'Ciao Ali!');
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  /* Link Spotly con tracciamento sorgente (utm) */
+  $$('.js-spotly').forEach(a => {
+    try {
+      const u = new URL(CONFIG.SPOTLY_URL);
+      u.searchParams.set('utm_source', 'sito_kebab_da_ali');
+      if (a.dataset.utm) u.searchParams.set('utm_content', a.dataset.utm);
+      a.href = u.toString();
+    } catch (e) { a.href = CONFIG.SPOTLY_URL; }
+  });
+
+  /* Link Maps */
+  $$('.js-maps, .js-maps-link').forEach(a => {
+    a.href = CONFIG.MAPS_URL; a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  /* Anno nel footer */
+  $('#year').textContent = new Date().getFullYear();
+
+  /* Evidenzia il giorno di oggi negli orari */
+  const d = new Date().getDay() || 7; // Domenica = 7
+  const today = $('.hours tr[data-day="' + d + '"]');
+  if (today) today.classList.add('today');
+
+  /* =========================================================
+     CARRELLO
+     ========================================================= */
+  const cart = {}; // { id: { name, price, qty } }
+  const bar = $('#cartBar'), info = $('#cartInfo'), list = $('#cartList'),
+        totalEl = $('#cartTotal'), sheet = $('#sheet'), bg = $('#sheetBg');
+
+  function totals() {
+    let qty = 0, sum = 0;
+    Object.values(cart).forEach(i => { qty += i.qty; sum += i.qty * i.price; });
+    return { qty, sum };
+  }
+
+  function render() {
+    const t = totals();
+    info.textContent = '🛒 ' + t.qty + (t.qty === 1 ? ' prodotto' : ' prodotti') + ' · ' + euro(t.sum);
+    bar.classList.toggle('show', t.qty > 0);
+    totalEl.textContent = euro(t.sum);
+
+    // Aggiorna indicatori sulle card del menù
+    $$('.item').forEach(card => {
+      const it = cart[card.dataset.id];
+      const pill = $('.qty-pill', card), btn = $('.add', card);
+      pill.textContent = it ? 'Nel carrello: ' + it.qty : '';
+      btn.classList.toggle('added', !!it);
+      btn.textContent = it ? '+ Ancora' : '+ Aggiungi';
+    });
+
+    // Lista nel pannello
+    list.innerHTML = '';
+    const ids = Object.keys(cart);
+    if (!ids.length) {
+      list.innerHTML = '<li class="empty">Il carrello è vuoto. Aggiungi qualcosa dal menù!</li>';
+      return;
+    }
+    ids.forEach(id => {
+      const i = cart[id];
+      const li = document.createElement('li');
+      li.className = 'cart-row';
+      li.innerHTML =
+        '<div><div class="nm"></div><div class="pr">' + euro(i.price * i.qty) + '</div></div>' +
+        '<div class="stepper">' +
+          '<button type="button" data-act="minus" aria-label="Rimuovi uno">−</button>' +
+          '<span>' + i.qty + '</span>' +
+          '<button type="button" data-act="plus" aria-label="Aggiungi uno">+</button>' +
+        '</div>';
+      $('.nm', li).textContent = i.name; // textContent = sicuro
+      li.dataset.id = id;
+      list.appendChild(li);
+    });
+  }
+
+  function add(id, name, price) {
+    if (!cart[id]) cart[id] = { name, price, qty: 0 };
+    cart[id].qty++;
+    render();
+  }
+
+  // Bottoni "+ Aggiungi"
+  $$('.item').forEach(card => {
+    $('.add', card).addEventListener('click', () => {
+      add(card.dataset.id, card.dataset.name, parseFloat(card.dataset.price));
+    });
+  });
+
+  // + / − dentro il pannello (event delegation)
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const id = b.closest('.cart-row').dataset.id;
+    if (b.dataset.act === 'plus') cart[id].qty++;
+    else if (--cart[id].qty <= 0) delete cart[id];
+    render();
+    if (!totals().qty) close();
+  });
+
+  // Apri / chiudi pannello
+  function open() { sheet.classList.add('open'); bg.classList.add('open'); document.body.style.overflow = 'hidden'; $('#closeCart').focus(); }
+  function close() { sheet.classList.remove('open'); bg.classList.remove('open'); document.body.style.overflow = ''; }
+  $('#openCart').addEventListener('click', open);
+  $('#closeCart').addEventListener('click', close);
+  bg.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  // Genera il messaggio WhatsApp precompilato
+  $('#sendWa').addEventListener('click', () => {
+    const t = totals();
+    if (!t.qty) return;
+    const name = $('#cName').value.trim();
+    const mode = $('#cMode').value;
+    const time = $('#cTime').value;
+    const note = $('#cNote').value.trim();
+
+    let msg = 'Ciao Ali! 🥙 Vorrei ordinare:\n\n';
+    Object.values(cart).forEach(i => {
+      msg += '• ' + i.qty + 'x ' + i.name + ' — ' + euro(i.qty * i.price) + '\n';
+    });
+    msg += '\n💰 Totale indicativo: ' + euro(t.sum) + '\n';
+    msg += '📍 ' + mode + '\n';
+    if (time) msg += '🕒 Orario: ' + time + '\n';
+    if (name) msg += '👤 Nome: ' + name + '\n';
+    if (note) msg += '📝 Note: ' + note + '\n';
+    msg += '\nGrazie! (Ordine dal sito)';
+
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
